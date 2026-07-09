@@ -1,8 +1,8 @@
 import cv2
 
 class Video:
-    def __init__(self, cam_index=0):
-        self.cap=cv2.VideoCapture(cam_index)
+    def __init__(self, source=0):
+        self.cap=cv2.VideoCapture(source)
     
     def read(self):
         return self.cap.read()
