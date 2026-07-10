@@ -1,9 +1,17 @@
 from src.video import Video
 from src.detector import Detector
+from src.line_selector import LineSelector
 import cv2
 
 video = Video("video123.mp4")
 detector=Detector("model/yolo11n.pt")
+selector=LineSelector()
+
+success, frame = video.read()
+
+points = selector.select(frame)
+
+print(points)
 
 while True:
     success,frame=video.read()
